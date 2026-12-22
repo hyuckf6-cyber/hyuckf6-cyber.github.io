@@ -253,4 +253,8 @@ a {
   .title-tail {
     white-space: nowrap;
   }
+
+  .title-tail wbr {
+    display: none;
+  }
 }
