@@ -249,4 +249,8 @@ a {
   .post-header .post-title {
     font-size: 1.9rem;
   }
+
+  .title-tail {
+    white-space: nowrap;
+  }
 }
