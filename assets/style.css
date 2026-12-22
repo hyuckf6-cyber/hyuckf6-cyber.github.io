@@ -1,0 +1,251 @@
+/* 명화의 생활 메모 — 정적 블로그 스타일 (외부 폰트·외부 이미지 없음) */
+
+:root {
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --text: #26221e;
+  --muted: #746b61;
+  --line: #ece4d8;
+  --accent: #c6583c;
+  --accent-dark: #a8482f;
+  --radius-lg: 20px;
+  --shadow: 0 1px 2px rgba(61, 45, 30, 0.04), 0 8px 24px rgba(61, 45, 30, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto,
+    sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 사이트 머리말 */
+.site-header {
+  padding: 44px 0 20px;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.site-title a {
+  text-decoration: none;
+}
+
+.site-title a::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.4em;
+}
+
+.site-desc {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* 게시물 목록 */
+.post-list {
+  display: grid;
+  gap: 18px;
+  padding: 8px 0;
+}
+
+.post-card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.post-card:hover,
+.post-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(61, 45, 30, 0.05), 0 14px 30px rgba(61, 45, 30, 0.09);
+}
+
+.post-card a {
+  display: block;
+  text-decoration: none;
+}
+
+.post-card a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-lg);
+}
+
+.post-thumb {
+  margin: 0;
+  background: #f3ede3;
+}
+
+.post-thumb img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.post-card-body {
+  padding: 18px 20px 22px;
+}
+
+.post-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+}
+
+.post-card .post-title {
+  margin: 6px 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+.post-excerpt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* 글 상세 */
+.post-top {
+  padding: 22px 0 0;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--accent-dark);
+}
+
+.post {
+  padding: 14px 0 40px;
+}
+
+.post-header {
+  padding: 8px 0 4px;
+}
+
+.post-header .post-date {
+  font-size: 0.9rem;
+}
+
+.post-header .post-title {
+  margin: 8px 0 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.post-cover {
+  margin: 22px 0 28px;
+  overflow: hidden;
+  background: #f3ede3;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.post-cover img {
+  width: 100%;
+}
+
+.post-body p {
+  margin: 0 0 1.35em;
+}
+
+.post-body p:last-child {
+  margin-bottom: 0;
+}
+
+.post-footer-nav {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+/* 바닥글 */
+.site-footer {
+  padding: 28px 0 44px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  body {
+    font-size: 18px;
+  }
+
+  .site-header {
+    padding: 64px 0 28px;
+  }
+
+  .site-title {
+    font-size: 1.85rem;
+  }
+
+  .post-header .post-title {
+    font-size: 1.9rem;
+  }
+}
